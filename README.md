@@ -9,16 +9,6 @@ and computes response deadlines deterministically.
 > **Decision only routes.** It never decides liability, grants or denies provisional credit, files a
 > chargeback or closes a case. Fraud signals go to human fraud operations only.
 
-**Status: Phase 6 of 7 (observability).** Audit trail, dashboards, cost, drift check and AI_AGG merchant
-summaries are live; total spend 0.356 credits, 1,498 AI calls; 141 tests. Routing proposal held PROPOSED
-(docs/review/proposal_r1.1.0_review.md). Phase 5: A holdout-validated threshold PROPOSAL (not applied) lifts automation
-from 1.2% to 26.4% at fast-track precision 1.00; 122 tests. Phase 4: Fail-closed routing with deterministic deadlines is live: under the
-starting thresholds only 7 of 600 disputes are automated (calibration is Phase 5); injection guard 25/25.
-112 tests. Phase 3: All 600 synthetic disputes (72 PDFs) processed in DEV under
-rubric v1.1.0 (v1.0.0 kept as history): 0 errors; 0.289 credits and 1,486 AI calls in total, including a
-rubric fix and its re-run; a re-run makes 0 calls (88 tests). See docs/evidence_log.md D12-D28. Design: [docs/domain_design.md](docs/domain_design.md).
-Snowflake Decision is in **public preview**; behaviour can change.
-
 ## ⭐ Support This Project
 
 If you find this Snowflake Decision implementation useful, please consider supporting the project:
