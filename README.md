@@ -19,6 +19,17 @@ rubric v1.1.0 (v1.0.0 kept as history): 0 errors; 0.289 credits and 1,486 AI cal
 rubric fix and its re-run; a re-run makes 0 calls (88 tests). See docs/evidence_log.md D12-D28. Design: [docs/domain_design.md](docs/domain_design.md).
 Snowflake Decision is in **public preview**; behaviour can change.
 
+## ⭐ Support This Project
+
+If you find this Snowflake Decision implementation useful, please consider supporting the project:
+
+- ⭐ **[Star this GitHub repository](https://github.com/satishkumarai/dispute-triage)** — it helps others discover the project.
+- Follow me on [GitHub](https://github.com/satishkumarai) for more open-source Snowflake projects.
+- Connect on [LinkedIn](https://www.linkedin.com/in/satishkumar-snowflake/) for technical updates and implementation walkthroughs.
+- **[Subscribe to Snowflake Chronicles on Medium](https://medium.com/@snowflakechronicles)** for hands-on Snowflake engineering articles.
+
+Learn. Build. Document. Share.
+
 ## Lanes and rule order
 
 | # | Condition (first match wins) | Lane |
