@@ -6,6 +6,10 @@ dispute reason, complexity on an ordered 1-5 rubric, first-party fraud indicator
 signals, the attached document's type, and a suggested handling lane. SQL then routes the dispute, failing closed to human review,
 and computes response deadlines deterministically.
 
+![Snowflake Dispute Routing Architecture](architecture.png)
+
+
+
 ![Uploading Snowflake AI Card-Dispute Triage Pipeline.png…]()
 
 
@@ -65,10 +69,6 @@ Audit trail, dashboards, cost monitoring, drift checks and AI_AGG merchant summa
 
 > **Preview notice:** Snowflake Decision is currently in public preview. Features and behaviour may change.
 
-
-## Architecture
-
-![Snowflake Dispute Routing Architecture](architecture.png)
 
 ## Lanes and rule order
 
