@@ -1,0 +1,20 @@
+file,test,passed,rows_checked,detail
+test_08_observability.sql,audit.one_routed_event_per_route_row,True,600,routes=600 routed_events=600
+test_08_observability.sql,audit.routed_events_carry_required_fields,True,600,579 with probabilities
+test_08_observability.sql,audit.append_only_by_privilege,True,1,
+test_08_observability.sql,observability.ai_cost_loaded_and_reconciles,True,4,"credits=0.355974 functions=AI_PARSE_DOCUMENT,AI_AGG,AI_COMPLETE,AI_TRANSLATE"
+test_08_observability.sql,observability.drift_check_logged,True,1,INSUFFICIENT_DATA
+test_08_observability.sql,observability.deadline_dashboard_covers_all_lanes,True,4,contact deadlines=79
+test_08_observability.sql,merchant.summaries_cover_every_eligible_merchant,True,12,12 summaries
+test_08_observability.sql,merchant.idempotent_one_summary_per_input_set,True,12,0 duplicates
+test_08_observability.sql,merchant.never_read_by_routing,True,3,"SP_ROUTE=clean,ROUTE_LANE=clean,ROUTE_FEATURES=clean"
+test_08_observability.sql,merchant.second_run_made_zero_calls,True,1,last run ai_calls=0
+test_08_observability.sql,observability.drift_alert_suspended,True,1,DSP_DRIFT_ALERT:suspended
+test_08_observability.sql,merchant.summary_masked_for_auditor,True,12,12 hashed
+test_08_observability.sql,override.rejects_invalid_lane,True,1,"{""reason"":""invalid lane"",""status"":""ERROR""}"
+test_08_observability.sql,override.requires_reason,True,1,"{""reason"":""reason must be at least 10 characters"",""status"":""ERROR""}"
+test_08_observability.sql,override.refuses_fraud_into_automation,True,1,"DSP-DEV-00001: {""reason"":""fraud or vulnerable disputes cannot be overridden into fast_track/standard"",""status"":""REFUSED""}"
+test_08_observability.sql,override.recorded_with_actor_and_route_unchanged,True,1,from=needs_human to=standard
+test_08_observability.sql,override.refused_attempt_not_logged,True,1,0 OVERRIDE events for the refused fraud dispute
+test_08_observability.sql,serving.auditor_reads_dashboards,True,4,lane mix rows
+test_08_observability.sql,serving.dashboards_have_no_text_or_pii_columns,True,37,

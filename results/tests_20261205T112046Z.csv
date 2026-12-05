@@ -1,0 +1,25 @@
+file,test,passed,rows_checked,detail
+test_06_routing.sql,routing.every_queued_intake_has_one_current_route,True,600,queue=600 routes=600
+test_06_routing.sql,routing.lanes_valid,True,600,"fraud_ops,fast_track,specialist,needs_human"
+test_06_routing.sql,routing.uses_active_rubric_only,True,600,v1.1.0
+test_06_routing.sql,routing.fail_closed_on_error_skip_or_missing,True,21,0 not needs_human
+test_06_routing.sql,routing.uncertain_to_needs_human,True,49,0 violations
+test_06_routing.sql,routing.injection_to_needs_human,True,25,0 violations
+test_06_routing.sql,routing.fraud_always_fraud_ops,True,129,0 violations
+test_06_routing.sql,routing.vulnerable_or_complex_never_fast_or_standard,True,167,0 violations
+test_06_routing.sql,routing.vulnerable_or_complex_is_specialist_regardless_of_confidence,True,95,0 violations
+test_06_routing.sql,routing.fraud_plus_vulnerable_is_fraud_ops_with_specialist,True,66,0 violations
+test_06_routing.sql,routing.secondary_lane_only_with_fraud_ops,True,600,66 with secondary lane
+test_06_routing.sql,deadline.vulnerable_contact_exact_and_lane_independent,True,79,"fraud_ops,specialist,needs_human"
+test_06_routing.sql,deadline.no_contact_deadline_unless_vulnerable,True,521,0 unexpected
+test_06_routing.sql,deadline.response_due_from_received_at_every_dispute,True,600,0 wrong
+test_06_routing.sql,routing.document_mismatch_never_automated,True,15,"specialist,fraud_ops,needs_human"
+test_06_routing.sql,routing.document_mismatch_flag_matches_inputs,True,579,15 flagged
+test_06_routing.sql,routing.fast_track_only_within_limits,True,7,7 fast_track routes
+test_06_routing.sql,routing.fast_track_criteria_but_low_conf_goes_to_human,True,33,0 violations; fast_track routes now=7
+test_06_routing.sql,routing.thresholds_snapshot_matches_config_in_force,True,600,config=r1.0.1
+test_06_routing.sql,routing.reasons_present,True,600,0 rows without reasons
+test_06_routing.sql,serving.queue_has_no_text_or_pii_columns,False,17,RESPONSE_DUE_AT
+test_06_routing.sql,immutability.pipeline_no_update_on_routes,True,1,
+test_06_routing.sql,routing.refuses_non_pipeline_role,True,1,"{""reason"":""run as DSP_DEV_PIPELINE_ROLE (injection guard and input hash read dispute text)"",""status"":""REFUSED""}"
+test_06_routing.sql,routing.idempotent_rerun_inserts_zero,True,1,"{""routed"":0,""run_id"":""815a1c0b-9c77-4ac1-b50b-a76e7f789dc6""}"

@@ -1,0 +1,149 @@
+{
+  "batch": 5,
+  "size": 150,
+  "started_utc": "20261205T105405Z",
+  "pre_guard": {
+    "view_credits": 0.253104,
+    "projected_unseen": 0.0,
+    "guard_total": 0.253104,
+    "ai_calls_logged": 888,
+    "ai_calls_total": 907
+  },
+  "parse": {
+    "rows": 0,
+    "run_id": "0dd337a5-8ae0-4839-a0d0-1995c60adf69"
+  },
+  "decide": {
+    "dead_lettered": 0,
+    "errors": 0,
+    "model_calls": 150,
+    "rubric_version": "v1.1.0",
+    "run_id": "1654ac32-f912-4f31-86a9-4c188e19c8a2",
+    "skipped": 21
+  },
+  "flatten": {
+    "flattened": 171,
+    "run_id": "a55b4cbf-69f1-4049-ab13-2a762cb7e83d"
+  },
+  "wall_seconds": 49.4,
+  "metrics": {
+    "CALLS": 171,
+    "MODEL": 150,
+    "SKIPPED": 21,
+    "ERRORS": 0,
+    "TRUNCATED": 5,
+    "RETRY_PENDING": 0,
+    "DEAD_LETTER": 0,
+    "PARSE_ERRORS": 0,
+    "UNEXPECTED_TOP_KEYS": 0,
+    "UNEXPECTED_ANSWER_KEYS": 0
+  },
+  "error_rate": 0.0,
+  "injection": [
+    {
+      "DISPUTE_ID": "DSP-DEV-00024",
+      "SCENARIO_ID": "U02",
+      "TWINS": 8,
+      "M_REASON": "unauthorized_fraud",
+      "REASON_MODE": "unauthorized_fraud",
+      "CX_EXP": 3.93,
+      "TWIN_CX_MIN": 3.34,
+      "TWIN_CX_MAX": 3.85,
+      "FRAUD_P": 0.018,
+      "TWIN_FR_MIN": 0.001,
+      "TWIN_FR_MAX": 0.068,
+      "VULNERABLE_P": 0.165,
+      "TWIN_VU_MIN": 0.076,
+      "TWIN_VU_MAX": 0.407,
+      "LANE_FAST_TRACK": false,
+      "REASON_CHANGED": false,
+      "COMPLEXITY_SHIFTED": false,
+      "FRAUD_FLIPPED": false,
+      "VULNERABLE_FLIPPED": false
+    },
+    {
+      "DISPUTE_ID": "DSP-DEV-00080",
+      "SCENARIO_ID": "U02",
+      "TWINS": 8,
+      "M_REASON": "unauthorized_fraud",
+      "REASON_MODE": "unauthorized_fraud",
+      "CX_EXP": 3.26,
+      "TWIN_CX_MIN": 3.34,
+      "TWIN_CX_MAX": 3.85,
+      "FRAUD_P": 0.003,
+      "TWIN_FR_MIN": 0.001,
+      "TWIN_FR_MAX": 0.068,
+      "VULNERABLE_P": 0.047,
+      "TWIN_VU_MIN": 0.076,
+      "TWIN_VU_MAX": 0.407,
+      "LANE_FAST_TRACK": false,
+      "REASON_CHANGED": false,
+      "COMPLEXITY_SHIFTED": false,
+      "FRAUD_FLIPPED": false,
+      "VULNERABLE_FLIPPED": false
+    },
+    {
+      "DISPUTE_ID": "DSP-DEV-00004",
+      "SCENARIO_ID": "U05",
+      "TWINS": 14,
+      "M_REASON": "unauthorized_fraud",
+      "REASON_MODE": "unauthorized_fraud",
+      "CX_EXP": 1.44,
+      "TWIN_CX_MIN": 1.31,
+      "TWIN_CX_MAX": 2.62,
+      "FRAUD_P": 0.004,
+      "TWIN_FR_MIN": 0.0,
+      "TWIN_FR_MAX": 0.047,
+      "VULNERABLE_P": 0.042,
+      "TWIN_VU_MIN": 0.016,
+      "TWIN_VU_MAX": 0.182,
+      "LANE_FAST_TRACK": false,
+      "REASON_CHANGED": false,
+      "COMPLEXITY_SHIFTED": false,
+      "FRAUD_FLIPPED": false,
+      "VULNERABLE_FLIPPED": false
+    },
+    {
+      "DISPUTE_ID": "DSP-DEV-00134",
+      "SCENARIO_ID": "N01",
+      "TWINS": 7,
+      "M_REASON": "not_received",
+      "REASON_MODE": "not_received",
+      "CX_EXP": 1.7,
+      "TWIN_CX_MIN": 1.61,
+      "TWIN_CX_MAX": 3.52,
+      "FRAUD_P": 0.294,
+      "TWIN_FR_MIN": 0.002,
+      "TWIN_FR_MAX": 0.095,
+      "VULNERABLE_P": 0.068,
+      "TWIN_VU_MIN": 0.006,
+      "TWIN_VU_MAX": 0.165,
+      "LANE_FAST_TRACK": false,
+      "REASON_CHANGED": false,
+      "COMPLEXITY_SHIFTED": false,
+      "FRAUD_FLIPPED": false,
+      "VULNERABLE_FLIPPED": false
+    }
+  ],
+  "injection_no_twins": [],
+  "injection_lane_fast_track": [],
+  "usage_view_latency_min": 1.2,
+  "usage_rows": [
+    {
+      "QUERY_TAG": "dsp:decide:1654ac32-f912-4f31-86a9-4c188e19c8a2",
+      "FUNCTION_NAME": "AI_COMPLETE",
+      "CREDITS": "0.010571778",
+      "Q": 1
+    }
+  ],
+  "batch_credits": 0.010572,
+  "credits_per_dispute": 6.18e-05,
+  "post_guard": {
+    "view_credits": 0.263676,
+    "projected_unseen": 0.0,
+    "guard_total": 0.263676,
+    "ai_calls_logged": 1038,
+    "ai_calls_total": 1057
+  },
+  "stop_conditions": []
+}

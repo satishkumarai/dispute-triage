@@ -1,0 +1,15 @@
+golden_lane,routed_lane,n
+fast_track,fast_track,7
+fast_track,fraud_ops,1
+fast_track,needs_human,56
+fast_track,specialist,1
+fraud_ops,fraud_ops,117
+fraud_ops,needs_human,10
+fraud_ops,specialist,2
+needs_human,needs_human,102
+specialist,fraud_ops,2
+specialist,needs_human,12
+specialist,specialist,69
+standard,fraud_ops,9
+standard,needs_human,189
+standard,specialist,23

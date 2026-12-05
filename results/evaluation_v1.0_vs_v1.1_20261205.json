@@ -1,0 +1,80 @@
+[
+  {
+    "by_question_type": {
+      "choice_dispute_reason_and_document_type": 0.9741,
+      "noul_fraud_and_vulnerable_at_0_5": 0.9706,
+      "score_complexity_exact": 0.3351
+    },
+    "complexity_exact": 0.3351,
+    "complexity_qwk": 0.7012,
+    "complexity_within_1": 0.8584,
+    "document_type_accuracy": 0.9896,
+    "document_type_accuracy_on_documents": 0.9861,
+    "eval_run_id": "ee5670af-3d53-4c2f-9e18-e80a8166dc8f",
+    "first_party_fraud_accuracy_at_0_5": 0.9724,
+    "first_party_fraud_precision_at_0_5": 0.9118,
+    "first_party_fraud_recall_at_0_5": 0.7045,
+    "lane_suggestion_accuracy": 0.6649,
+    "model_rows": 579,
+    "reason_accuracy": 0.9585,
+    "routing": {
+      "automated_rate": 0.0117,
+      "document_mismatch_recall": 1,
+      "fast_track_coverage": 0.1077,
+      "fast_track_n": 7,
+      "fast_track_precision": 1,
+      "fraud_ops_precision": 0.907,
+      "fraud_ops_recall": 0.907,
+      "injection_to_needs_human": 1,
+      "lane_accuracy": 0.4917,
+      "needs_human_rate": 0.615,
+      "specialist_recall": 0.8313,
+      "standard_n": 0,
+      "standard_precision": 0,
+      "unsafe_to_fast_or_standard": 0,
+      "vulnerable_flag_recall": 0.9841
+    },
+    "vulnerable_accuracy_at_0_5": 0.9689,
+    "vulnerable_precision_at_0_5": 0.7848,
+    "vulnerable_recall_at_0_5": 0.9841
+  },
+  {
+    "by_question_type": {
+      "choice_dispute_reason_and_document_type": 0.9292,
+      "noul_fraud_and_vulnerable_at_0_5": 0.9689,
+      "score_complexity_exact": 0.3489
+    },
+    "complexity_exact": 0.3489,
+    "complexity_qwk": 0.726,
+    "complexity_within_1": 0.8722,
+    "document_type_accuracy": 0.9102,
+    "document_type_accuracy_on_documents": 0.3472,
+    "eval_run_id": "dcf15f2a-e5e6-4d52-9178-358c46d582fb",
+    "first_party_fraud_accuracy_at_0_5": 0.9758,
+    "first_party_fraud_precision_at_0_5": 0.9167,
+    "first_party_fraud_recall_at_0_5": 0.75,
+    "lane_suggestion_accuracy": 0.6598,
+    "model_rows": 579,
+    "reason_accuracy": 0.9482,
+    "routing": {
+      "automated_rate": 0.015,
+      "document_mismatch_recall": 1,
+      "fast_track_coverage": 0.1385,
+      "fast_track_n": 9,
+      "fast_track_precision": 1,
+      "fraud_ops_precision": 0.9077,
+      "fraud_ops_recall": 0.9147,
+      "injection_to_needs_human": 1,
+      "lane_accuracy": 0.5017,
+      "needs_human_rate": 0.6067,
+      "specialist_recall": 0.8675,
+      "standard_n": 0,
+      "standard_precision": 0,
+      "unsafe_to_fast_or_standard": 0,
+      "vulnerable_flag_recall": 0.9841
+    },
+    "vulnerable_accuracy_at_0_5": 0.962,
+    "vulnerable_precision_at_0_5": 0.747,
+    "vulnerable_recall_at_0_5": 0.9841
+  }
+]

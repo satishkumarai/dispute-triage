@@ -1,0 +1,6 @@
+{
+  "baseline": "r1.0.1",
+  "candidate": "r1.1.0-proposed-20261205033014",
+  "failures": []
+}
+GATE: PASS

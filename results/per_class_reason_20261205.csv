@@ -1,0 +1,10 @@
+reason,support,precision,recall,f1
+not_received,90,0.900,1.000,0.947
+unauthorized_fraud,90,0.882,1.000,0.938
+not_as_described,80,1.000,1.000,1.000
+duplicate_charge,70,1.000,0.986,0.993
+cancelled_recurring,60,1.000,1.000,1.000
+incorrect_amount,60,0.984,1.000,0.992
+uncertain,49,1.000,1.000,1.000
+atm_cash,40,1.000,1.000,1.000
+other,40,0.944,0.425,0.586

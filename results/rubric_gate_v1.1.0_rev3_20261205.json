@@ -1,0 +1,55 @@
+{
+  "rubric": "v1.1.0",
+  "doc_revision": 3,
+  "correct": 4,
+  "rows": [
+    {
+      "DISPUTE_ID": "DSP-DEV-00030",
+      "SOURCE_KIND": "document",
+      "DOCUMENT_TYPE": "no_document",
+      "DOCUMENT_TYPE_P": 0.645,
+      "REASON": "unauthorized_fraud",
+      "N_ANSWERS": 6
+    },
+    {
+      "DISPUTE_ID": "DSP-DEV-00038",
+      "SOURCE_KIND": "document",
+      "DOCUMENT_TYPE": "no_document",
+      "DOCUMENT_TYPE_P": 0.587,
+      "REASON": "unauthorized_fraud",
+      "N_ANSWERS": 6
+    },
+    {
+      "DISPUTE_ID": "DSP-DEV-00091",
+      "SOURCE_KIND": "transcript",
+      "DOCUMENT_TYPE": "no_document",
+      "DOCUMENT_TYPE_P": 0.899,
+      "REASON": "not_received",
+      "N_ANSWERS": 6
+    },
+    {
+      "DISPUTE_ID": "DSP-DEV-00093",
+      "SOURCE_KIND": "document",
+      "DOCUMENT_TYPE": "merchant_letter",
+      "DOCUMENT_TYPE_P": 0.994,
+      "REASON": "not_received",
+      "N_ANSWERS": 6
+    },
+    {
+      "DISPUTE_ID": "DSP-DEV-00110",
+      "SOURCE_KIND": "document",
+      "DOCUMENT_TYPE": "merchant_letter",
+      "DOCUMENT_TYPE_P": 0.984,
+      "REASON": "not_received",
+      "N_ANSWERS": 6
+    },
+    {
+      "DISPUTE_ID": "DSP-DEV-00181",
+      "SOURCE_KIND": "document",
+      "DOCUMENT_TYPE": "receipt",
+      "DOCUMENT_TYPE_P": 0.836,
+      "REASON": "not_as_described",
+      "N_ANSWERS": 6
+    }
+  ]
+}

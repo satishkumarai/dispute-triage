@@ -1,0 +1,11 @@
+file,test,passed,rows_checked,detail
+test_07_evaluation.sql,evaluation.simulator_matches_live_routing,True,600,0 mismatches
+test_07_evaluation.sql,evaluation.per_class_covers_all_9_reasons,True,9,"uncertain,cancelled_recurring,not_received,duplicate_charge,atm_cash,incorrect_amount,not_as_described,unauthorized_fraud,other"
+test_07_evaluation.sql,evaluation.confusion_matrices_cover_600,True,3,lane / reason / document_type
+test_07_evaluation.sql,evaluation.calibration_has_bins_for_6_measures,True,50,"vulnerable_p,document_type,first_party_fraud_p,complexity,model_lane,reason"
+test_07_evaluation.sql,evaluation.rubric_history_evaluated,True,2,"v1.0.0,v1.1.0"
+test_07_evaluation.sql,config.proposal_never_auto_applied,True,3,1 proposed; active=r1.0.1
+test_07_evaluation.sql,isolation.pipeline_cannot_read_eval,True,1,
+test_07_evaluation.sql,evaluation.metrics_non_vacuous_with_question_types,True,1,"model_rows=579 qwk=0.7012 types=choice_dispute_reason_and_document_type,noul_fraud_and_vulnerable_at_0_5,score_complexity_exact"
+test_07_evaluation.sql,evaluation.proposal_meets_targets_on_holdout,True,303,holdout ft_precision=1 ft_n=16 fraud_ops_recall=0.9839 unsafe=0
+test_07_evaluation.sql,evaluation.holdout_fold_disjoint_from_train,True,1,fold=1 n=303

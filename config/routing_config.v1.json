@@ -1,0 +1,24 @@
+{
+  "config_version": "r1.0.0",
+  "rubric_version": "v1.0.0",
+  "notes": "Conservative starting thresholds, set by judgment before calibration. Deadline values are DEV placeholders pending compliance. Phase 5 writes a PROPOSED version from the eval sweep.",
+  "thresholds": {
+    "min_conf_reason": 0.70,
+    "min_conf_lane": 0.60,
+    "min_conf_complexity": 0.25,
+    "min_conf_noul": 0.40,
+    "min_conf_document_type": 0.50,
+    "fraud_ops_threshold": 0.50,
+    "vulnerable_threshold": 0.50,
+    "specialist_min_complexity": 4,
+    "fast_track_max_complexity": 2,
+    "fast_track_max_fraud": 0.10,
+    "fast_track_max_amount": 250.00,
+    "fast_track_allowed_reasons": ["duplicate_charge", "incorrect_amount"],
+    "response_due_days": 10,
+    "vulnerable_contact_hours": 24,
+    "merchant_summary_min_disputes": 15,
+    "drafting_lanes": ["fast_track", "standard", "specialist"],
+    "extract_lanes": ["fast_track", "standard", "specialist"]
+  }
+}

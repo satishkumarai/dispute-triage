@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.pem
+*.p8
+.snowflake/
+connections.toml
+results/*.tmp
+# Local-only material (account-specific drafts, notes). Never published.
+private/
+# Rendered per-environment SQL from scripts/deploy.sh
+build/

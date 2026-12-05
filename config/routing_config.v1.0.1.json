@@ -1,0 +1,36 @@
+{
+  "config_version": "r1.0.1",
+  "rubric_version": "v1.1.0",
+  "notes": "Same thresholds as r1.0.0, re-pointed to rubric v1.1.0. Human approval via CONFIG.APPROVE_ROUTING_CONFIG.",
+  "thresholds": {
+    "min_conf_reason": 0.7,
+    "min_conf_lane": 0.6,
+    "min_conf_complexity": 0.25,
+    "min_conf_noul": 0.4,
+    "min_conf_document_type": 0.5,
+    "fraud_ops_threshold": 0.5,
+    "vulnerable_threshold": 0.5,
+    "specialist_min_complexity": 4,
+    "fast_track_max_complexity": 2,
+    "fast_track_max_fraud": 0.1,
+    "fast_track_max_amount": 250.0,
+    "fast_track_allowed_reasons": [
+      "duplicate_charge",
+      "incorrect_amount"
+    ],
+    "response_due_days": 10,
+    "vulnerable_contact_hours": 24,
+    "merchant_summary_min_disputes": 15,
+    "drafting_lanes": [
+      "fast_track",
+      "standard",
+      "specialist"
+    ],
+    "extract_lanes": [
+      "fast_track",
+      "standard",
+      "specialist"
+    ]
+  },
+  "seed_status": "PROPOSED"
+}

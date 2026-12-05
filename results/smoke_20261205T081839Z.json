@@ -1,0 +1,50 @@
+{
+  "pass1": {
+    "SP_BACKFILL": {
+      "enqueued": 20,
+      "run_id": "845bf4d3-40c1-4669-a967-afd2410d4efe"
+    },
+    "SP_PARSE": {
+      "documents_parsed": 4,
+      "errors": 0,
+      "rows": 20,
+      "run_id": "9b8da842-8dc9-4a9a-8815-597cef9dba6c",
+      "translations": 7
+    },
+    "SP_DECIDE": {
+      "dead_lettered": 0,
+      "errors": 0,
+      "model_calls": 18,
+      "rubric_version": "v1.0.0",
+      "run_id": "2ffd714d-2741-45b8-993f-58cff5b3036f",
+      "skipped": 2
+    },
+    "SP_FLATTEN": {
+      "flattened": 20,
+      "run_id": "a621ff81-3cab-4c8b-8f93-d5a16d02d984"
+    }
+  },
+  "pass2": {
+    "SP_BACKFILL": {
+      "enqueued": 0,
+      "run_id": "d405549e-71fd-4825-94ff-89ae1cc051c7"
+    },
+    "SP_PARSE": {
+      "rows": 0,
+      "run_id": "f70cb41d-bf0f-490b-9906-f8b645458e5a"
+    },
+    "SP_DECIDE": {
+      "dead_lettered": 0,
+      "model_calls": 0,
+      "rubric_version": "v1.0.0",
+      "run_id": "b7ba69fc-9b65-4c61-a8cf-63888dbe503f",
+      "skipped": 0
+    },
+    "SP_FLATTEN": {
+      "flattened": 0,
+      "run_id": "640670ff-d09f-44c9-a9dd-734688a6f888"
+    }
+  },
+  "ai_calls_pass1": 29,
+  "ai_calls_pass2": 0
+}

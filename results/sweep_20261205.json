@@ -1,0 +1,90 @@
+{
+  "based_on": "r1.0.1",
+  "config_version": "r1.1.0-proposed-20261205033014",
+  "metrics_all": {
+    "by_question_type": {
+      "choice_dispute_reason_and_document_type": 0.9741,
+      "noul_fraud_and_vulnerable_at_0_5": 0.9706,
+      "score_complexity_exact": 0.3351
+    },
+    "complexity_exact": 0.3351,
+    "complexity_qwk": 0.7012,
+    "complexity_within_1": 0.8584,
+    "document_type_accuracy": 0.9896,
+    "document_type_accuracy_on_documents": 0.9861,
+    "eval_run_id": "f176111f-2c45-4803-b6ca-cb6f2addc00f",
+    "first_party_fraud_accuracy_at_0_5": 0.9724,
+    "first_party_fraud_precision_at_0_5": 0.9118,
+    "first_party_fraud_recall_at_0_5": 0.7045,
+    "lane_suggestion_accuracy": 0.6649,
+    "model_rows": 579,
+    "reason_accuracy": 0.9585,
+    "routing": {
+      "automated_rate": 0.2783,
+      "document_mismatch_recall": 1,
+      "fast_track_coverage": 0.6154,
+      "fast_track_n": 40,
+      "fast_track_precision": 1,
+      "fraud_ops_precision": 0.8153,
+      "fraud_ops_recall": 0.9922,
+      "injection_to_needs_human": 1,
+      "lane_accuracy": 0.7617,
+      "needs_human_rate": 0.315,
+      "specialist_recall": 0.759,
+      "standard_n": 127,
+      "standard_precision": 0.9764,
+      "unsafe_to_fast_or_standard": 0,
+      "vulnerable_flag_recall": 0.9841
+    },
+    "vulnerable_accuracy_at_0_5": 0.9689,
+    "vulnerable_precision_at_0_5": 0.7848,
+    "vulnerable_recall_at_0_5": 0.9841
+  },
+  "metrics_holdout": {
+    "automated_rate": 0.264,
+    "fast_track_coverage": 0.5926,
+    "fast_track_golden": 27,
+    "fast_track_n": 16,
+    "fast_track_precision": 1,
+    "fold": 1,
+    "fraud_ops_golden": 62,
+    "fraud_ops_recall": 0.9839,
+    "injection_not_needs_human": 0,
+    "n": 303,
+    "needs_human_rate": 0.3564,
+    "standard_n": 64,
+    "standard_precision": 0.9688,
+    "unsafe_to_fast_or_standard": 0
+  },
+  "status": "PROPOSED",
+  "thresholds": {
+    "drafting_lanes": [
+      "fast_track",
+      "standard",
+      "specialist"
+    ],
+    "extract_lanes": [
+      "fast_track",
+      "standard",
+      "specialist"
+    ],
+    "fast_track_allowed_reasons": [
+      "duplicate_charge",
+      "incorrect_amount"
+    ],
+    "fast_track_max_amount": 250,
+    "fast_track_max_complexity": 2,
+    "fast_track_max_fraud": 0.2,
+    "fraud_ops_threshold": 0.2,
+    "merchant_summary_min_disputes": 15,
+    "min_conf_complexity": 0.15,
+    "min_conf_document_type": 0.5,
+    "min_conf_lane": 0.15,
+    "min_conf_noul": 0.4,
+    "min_conf_reason": 0.9,
+    "response_due_days": 10,
+    "specialist_min_complexity": 4,
+    "vulnerable_contact_hours": 24,
+    "vulnerable_threshold": 0.5
+  }
+}

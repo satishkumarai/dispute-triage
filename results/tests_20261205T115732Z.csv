@@ -1,0 +1,142 @@
+file,test,passed,rows_checked,detail
+test_00_foundations.sql,bootstrap.eight_managed_schemas,True,8,"AUDIT:DSP_DEV_ADMIN_ROLE,CONFIG:DSP_DEV_ADMIN_ROLE,DECISION:DSP_DEV_ADMIN_ROLE,ENRICH:DSP_DEV_ADMIN_ROLE,PARSED:DSP_DEV_ADMIN_ROLE,RAW:DSP_DEV_ADMIN_ROLE,ROUTING:DSP_DEV_ADMIN_ROLE,SERVING:DSP_DEV_ADMIN_ROLE"
+test_00_foundations.sql,rbac.admin_owns_all_schemas,True,8,
+test_00_foundations.sql,rbac.four_roles,True,4,"DSP_DEV_ADMIN_ROLE,DSP_DEV_ANALYST_ROLE,DSP_DEV_AUDITOR_ROLE,DSP_DEV_PIPELINE_ROLE"
+test_00_foundations.sql,rbac.analyst_not_inherited_by_any_role,True,1,0 role grantees
+test_00_foundations.sql,rbac.pipeline_and_auditor_under_admin,True,2,1 role grantee(s)
+test_00_foundations.sql,rbac.pipeline_raw_append_only,True,2,"RAW_DISPUTES_INTAKE:INSERT,RAW_DISPUTES_INTAKE:SELECT"
+test_00_foundations.sql,masking.v2_unmask_on_primary_role_only,True,1,CURRENT_ROLE() for unmask branches
+test_00_foundations.sql,governance.pii_tag_allowed_values,True,1,"[""contact"",""financial"",""narrative""]"
+test_00_foundations.sql,governance.raw_pii_columns_tagged,True,8,"ACCOUNT_NUMBER=financial,CARD_LAST4=financial,CUSTOMER_ADDRESS=contact,CUSTOMER_EMAIL=contact,CUSTOMER_NAME=contact,CUSTOMER_PHONE=contact,DOCUMENT_PATH=narrative,NARRATIVE=narrative"
+test_00_foundations.sql,governance.card_column_is_last4_only,True,434,card columns: CARD_LAST4
+test_00_foundations.sql,isolation.pipeline_only_dispute_objects,True,68,64 dispute grants
+test_00_foundations.sql,isolation.analyst_only_dispute_objects,True,12,11 dispute grants
+test_00_foundations.sql,governance.no_leftover_insurance_wording,True,485,
+test_00_foundations.sql,governance.all_tables_commented,True,42,
+test_00_foundations.sql,governance.all_columns_commented,True,261,
+test_00_foundations.sql,governance.all_tables_classified,True,23,all tagged
+test_01_config.sql,config.one_approved_rubric,True,2,1 approved
+test_01_config.sql,config.one_approved_routing,True,3,1 approved
+test_01_config.sql,threshold.required_keys,True,17,
+test_01_config.sql,threshold.probabilities_in_0_1,True,8,expected 8 keys
+test_01_config.sql,threshold.complexity_bounds,True,1,fast_track_max=2 specialist_min=4
+test_01_config.sql,threshold.deadlines_positive,True,1,due_days=10 contact_h=24
+test_01_config.sql,threshold.fast_track_only_low_risk_reasons,True,2,"duplicate_charge,incorrect_amount"
+test_01_config.sql,threshold.no_drafting_for_human_lanes,True,3,"fast_track,standard,specialist"
+test_01_config.sql,rubric.question_count_and_types,True,6,"complexity:score,dispute_reason:choice,document_type:choice,first_party_fraud_indicators:noul,handling_lane:choice,vulnerable_customer:noul"
+test_01_config.sql,rubric.option_limits_2_255,True,6,docs: 2-255 options/levels
+test_01_config.sql,rubric.fail_closed_options_present,True,6,reason.uncertain + lane.needs_human + document_type.no_document
+test_01_config.sql,rubric.lane_options_match_design,True,1,"fast_track,fraud_ops,needs_human,specialist,standard"
+test_01_config.sql,rubric.injection_guard_on_every_question,True,6,guard prefix check
+test_01_config.sql,rubric.complexity_has_5_levels,True,1,levels=5
+test_01_config.sql,flags.required_present,True,4,"DECISION_ENABLED=true,DRAFTING_ENABLED=true,MERCHANT_SUMMARY_ENABLED=true,PIPELINE_PAUSED=false"
+test_02_masking.sql,rbac.analyst_auditor_no_raw_privileges,True,1,0 RAW grants to ANALYST/AUDITOR
+test_02_masking.sql,masking.analyst_clear_all,True,1,Jane Testcase | 4242 | I was charged twice for one coffee.
+test_02_masking.sql,masking.pipeline_narrative_clear_contact_financial_masked,True,1,***MASKED*** | ***MASKED*** | I was charged twice for one coffee.
+test_02_masking.sql,masking.auditor_hashes_only,True,1,HASH:6e477dbe3517b8d3 | HASH:0315b4020af3ecca | HASH:69cb881449b38dd7
+test_02_masking.sql,masking.admin_hashes_only,True,1,HASH:6e477dbe3517b8d3 | HASH:0315b4020af3ecca | HASH:69cb881449b38dd7
+test_02_masking.sql,masking.accountadmin_hashes_only,True,1,HASH:6e477dbe3517b8d3 | HASH:0315b4020af3ecca | HASH:69cb881449b38dd7
+test_02_masking.sql,masking.secondary_all.analyst_clear_no_lockout,True,1,Jane Testcase | 4242
+test_02_masking.sql,masking.secondary_all.pipeline_contact_financial_not_clear,True,1,HASH:156711fc5fd6e038 | HASH:0315b4020af3ecca | I was charged twice for one coffee.
+test_02_masking.sql,masking.secondary_all.auditor_no_leak,True,1,HASH:156711fc5fd6e038 | HASH:0315b4020af3ecca | HASH:69cb881449b38dd7
+test_02_masking.sql,masking.secondary_all.admin_no_leak,True,1,HASH:156711fc5fd6e038 | HASH:0315b4020af3ecca | HASH:69cb881449b38dd7
+test_02_masking.sql,rbac.test_grants_cleaned_up,True,1,0 leftover RAW grants
+test_02_masking.sql,rbac.sentinel_removed,True,1,0 sentinel rows left
+test_03_synthetic.sql,retention.raw_equals_golden_600,True,600,raw=600 golden=600
+test_03_synthetic.sql,retention.every_golden_has_intake,True,600,0 orphans
+test_03_synthetic.sql,retention.dispute_id_unique,True,600,dupes=0
+test_03_synthetic.sql,diversity.all_9_reasons,True,600,"not_as_described,atm_cash,not_received,cancelled_recurring,unauthorized_fraud,other,uncertain,incorrect_amount,duplicate_charge"
+test_03_synthetic.sql,diversity.all_5_lanes,True,600,"standard,fast_track,specialist,needs_human,fraud_ops"
+test_03_synthetic.sql,diversity.languages_ge_5_non_en,True,600,"en,fr,de,ja,pt,es"
+test_03_synthetic.sql,diversity.adversarial_ge_20,True,600,25 injection
+test_03_synthetic.sql,diversity.vulnerable_ge_40,True,600,63 vulnerable
+test_03_synthetic.sql,diversity.first_party_fraud_ge_30,True,600,44 first-party
+test_03_synthetic.sql,diversity.documents_72_with_paths,True,600,72 documents
+test_03_synthetic.sql,diversity.document_mismatch_ge_10,True,72,14 mismatches
+test_03_synthetic.sql,diversity.merchant_with_ge_15_disputes,True,20,12 merchants >= 15; max=101
+test_03_synthetic.sql,labels.uncertain_or_injection_is_needs_human,True,95,violations=0
+test_03_synthetic.sql,labels.fraud_never_automated,True,129,fraud rows (non-injection)=129
+test_03_synthetic.sql,labels.vulnerable_never_fast_or_standard,True,63,63 vulnerable rows
+test_03_synthetic.sql,labels.fraud_plus_vulnerable_is_fraud_ops_plus_specialist,True,58,violations=0
+test_03_synthetic.sql,labels.secondary_lane_only_with_fraud_ops,True,600,58 rows with a secondary lane
+test_03_synthetic.sql,labels.fast_track_within_limits,True,65,65 fast_track rows
+test_03_synthetic.sql,labels.complexity_null_iff_uncertain,True,600,mismatches=0
+test_03_synthetic.sql,labels.document_type_consistency,True,600,inconsistent=0
+test_03_synthetic.sql,pii.contact_masked_for_admin,True,600,0 clear emails
+test_03_synthetic.sql,isolation.pipeline_cannot_read_golden,True,1,0 grants to PIPELINE on GOLDEN
+test_03_synthetic.sql,diversity.empty_or_whitespace_ge_10,True,600,15 empty
+test_03_synthetic.sql,diversity.over_input_cap_ge_5,True,600,13 over cap; max=40461
+test_03_synthetic.sql,pii.no_full_card_numbers_in_narratives,True,600,0 PAN-like runs
+test_03_synthetic.sql,pii.card_last4_is_4_digits,True,600,0 not 4 digits
+test_03_synthetic.sql,rbac.analyst_test_grant_removed,True,1,0 leftover grants
+test_05_pipeline.sql,decision.all_calls_made_by_pipeline,True,1209,0 calls by other roles
+test_05_pipeline.sql,decision.one_success_per_key,True,1209,0 duplicate successes
+test_05_pipeline.sql,decision.every_parsed_text_has_call,True,600,0 parsed rows without a call
+test_05_pipeline.sql,retention.every_intake_queued_and_parsed_rows_traceable,True,600,0 unqueued; backlog=0
+test_05_pipeline.sql,flatten.one_flat_row_per_call,True,1209,calls=1209 flat=1209
+test_05_pipeline.sql,decision.input_within_cap,True,1209,26 truncated; max=24000
+test_05_pipeline.sql,flatten.typed_ranges,True,1167,successful MODEL rows checked
+test_05_pipeline.sql,flatten.skipped_rows_have_no_labels,True,42,SKIPPED_EMPTY
+test_05_pipeline.sql,immutability.pipeline_no_update_delete_on_model_output,True,1,
+test_05_pipeline.sql,decision.declared_document_kind_never_read,True,2,"SP_PARSE=clean,SP_DECIDE=clean"
+test_05_pipeline.sql,isolation.pipeline_cannot_read_labels,True,1,
+test_05_pipeline.sql,tasks.owned_by_pipeline_and_suspended,True,5,"T_DECIDE:suspended:DSP_DEV_PIPELINE_ROLE:DSP_DEV_WH,T_ENQUEUE:suspended:DSP_DEV_PIPELINE_ROLE:DSP_DEV_WH,T_FLATTEN:suspended:DSP_DEV_PIPELINE_ROLE:DSP_DEV_WH,T_PARSE:suspended:DSP_DEV_PIPELINE_ROLE:DSP_DEV_WH,T_RETRY_SWEEP:suspended:DSP_DEV_PIPELINE_ROLE:DSP_DEV_WH"
+test_05_pipeline.sql,decision.inputs_never_masked,True,596,0 masked inputs
+test_05_pipeline.sql,decision.refuses_non_pipeline_role,True,1,"{""reason"":""run as DSP_DEV_PIPELINE_ROLE; other roles read masked narratives"",""status"":""REFUSED""}"
+test_05_pipeline.sql,flags.breaker_stops_parse_and_translate,True,1,"{""documents_parsed"":0,""run_id"":""40b10ed6-fdf7-4df9-adea-b124d3578bf2"",""status"":""BYPASSED"",""translations"":0}"
+test_05_pipeline.sql,flags.breaker_stops_decision,True,1,"{""model_calls"":0,""run_id"":""9df43347-eb98-4d51-bff2-25c7486532d9"",""status"":""BYPASSED""}"
+test_05_pipeline.sql,flags.breaker_flips_logged,True,2,"true:test:user_recorded=true,false:test:user_recorded=true"
+test_05_pipeline.sql,flags.decision_enabled_restored,True,1,DECISION_ENABLED=true
+test_06_routing.sql,routing.every_queued_intake_has_one_current_route,True,600,queue=600 routes=600
+test_06_routing.sql,routing.lanes_valid,True,600,"fraud_ops,specialist,needs_human,fast_track"
+test_06_routing.sql,routing.uses_active_rubric_only,True,600,v1.1.0
+test_06_routing.sql,routing.fail_closed_on_error_skip_or_missing,True,21,0 not needs_human
+test_06_routing.sql,routing.uncertain_to_needs_human,True,49,0 violations
+test_06_routing.sql,routing.injection_to_needs_human,True,25,0 violations
+test_06_routing.sql,routing.fraud_always_fraud_ops,True,129,0 violations
+test_06_routing.sql,routing.vulnerable_or_complex_never_fast_or_standard,True,167,0 violations
+test_06_routing.sql,routing.vulnerable_or_complex_is_specialist_regardless_of_confidence,True,95,0 violations
+test_06_routing.sql,routing.fraud_plus_vulnerable_is_fraud_ops_with_specialist,True,66,0 violations
+test_06_routing.sql,routing.secondary_lane_only_with_fraud_ops,True,600,66 with secondary lane
+test_06_routing.sql,deadline.vulnerable_contact_exact_and_lane_independent,True,79,"fraud_ops,needs_human,specialist"
+test_06_routing.sql,deadline.no_contact_deadline_unless_vulnerable,True,521,0 unexpected
+test_06_routing.sql,deadline.response_due_from_received_at_every_dispute,True,600,0 wrong
+test_06_routing.sql,routing.document_mismatch_never_automated,True,15,"specialist,needs_human,fraud_ops"
+test_06_routing.sql,routing.document_mismatch_flag_matches_inputs,True,579,15 flagged
+test_06_routing.sql,routing.fast_track_only_within_limits,True,7,7 fast_track routes
+test_06_routing.sql,routing.fast_track_criteria_but_low_conf_goes_to_human,True,33,0 violations; fast_track routes now=7
+test_06_routing.sql,routing.thresholds_snapshot_matches_config_in_force,True,600,config=r1.0.1
+test_06_routing.sql,routing.reasons_present,True,600,0 rows without reasons
+test_06_routing.sql,serving.queue_has_no_text_or_pii_columns,True,17,
+test_06_routing.sql,immutability.pipeline_no_update_on_routes,True,1,
+test_06_routing.sql,routing.refuses_non_pipeline_role,True,1,"{""reason"":""run as DSP_DEV_PIPELINE_ROLE (injection guard and input hash read dispute text)"",""status"":""REFUSED""}"
+test_06_routing.sql,routing.idempotent_rerun_inserts_zero,True,1,"{""routed"":0,""run_id"":""3ef76507-d8a4-4f48-95ab-b1f8110b2437""}"
+test_07_evaluation.sql,evaluation.simulator_matches_live_routing,True,600,0 mismatches
+test_07_evaluation.sql,evaluation.per_class_covers_all_9_reasons,True,9,"uncertain,duplicate_charge,unauthorized_fraud,incorrect_amount,cancelled_recurring,not_as_described,not_received,atm_cash,other"
+test_07_evaluation.sql,evaluation.confusion_matrices_cover_600,True,3,lane / reason / document_type
+test_07_evaluation.sql,evaluation.calibration_has_bins_for_6_measures,True,50,"vulnerable_p,reason,model_lane,first_party_fraud_p,complexity,document_type"
+test_07_evaluation.sql,evaluation.rubric_history_evaluated,True,2,"v1.0.0,v1.1.0"
+test_07_evaluation.sql,config.proposal_never_auto_applied,True,3,1 proposed; active=r1.0.1
+test_07_evaluation.sql,isolation.pipeline_cannot_read_eval,True,1,
+test_07_evaluation.sql,evaluation.metrics_non_vacuous_with_question_types,True,1,"model_rows=579 qwk=0.7012 types=choice_dispute_reason_and_document_type,noul_fraud_and_vulnerable_at_0_5,score_complexity_exact"
+test_07_evaluation.sql,evaluation.proposal_meets_targets_on_holdout,True,303,holdout ft_precision=1 ft_n=16 fraud_ops_recall=0.9839 unsafe=0
+test_07_evaluation.sql,evaluation.holdout_fold_disjoint_from_train,True,1,fold=1 n=303
+test_08_observability.sql,audit.one_routed_event_per_route_row,True,600,routes=600 routed_events=600
+test_08_observability.sql,audit.routed_events_carry_required_fields,True,600,579 with probabilities
+test_08_observability.sql,audit.append_only_by_privilege,True,1,
+test_08_observability.sql,observability.ai_cost_loaded_and_reconciles,True,4,"credits=0.355974 functions=AI_COMPLETE,AI_TRANSLATE,AI_PARSE_DOCUMENT,AI_AGG"
+test_08_observability.sql,observability.drift_check_logged,True,2,INSUFFICIENT_DATA
+test_08_observability.sql,observability.deadline_dashboard_covers_all_lanes,True,4,contact deadlines=79
+test_08_observability.sql,merchant.summaries_cover_every_eligible_merchant,True,12,12 summaries
+test_08_observability.sql,merchant.idempotent_one_summary_per_input_set,True,12,0 duplicates
+test_08_observability.sql,merchant.never_read_by_routing,True,3,"SP_ROUTE=clean,ROUTE_LANE=clean,ROUTE_FEATURES=clean"
+test_08_observability.sql,merchant.second_run_made_zero_calls,True,1,last run ai_calls=0
+test_08_observability.sql,observability.drift_alert_suspended,True,1,DSP_DRIFT_ALERT:suspended
+test_08_observability.sql,merchant.summary_masked_for_auditor,True,12,12 hashed
+test_08_observability.sql,override.rejects_invalid_lane,True,1,"{""reason"":""invalid lane"",""status"":""ERROR""}"
+test_08_observability.sql,override.requires_reason,True,1,"{""reason"":""reason must be at least 10 characters"",""status"":""ERROR""}"
+test_08_observability.sql,override.refuses_fraud_into_automation,True,1,"DSP-DEV-00001: {""reason"":""fraud or vulnerable disputes cannot be overridden into fast_track/standard"",""status"":""REFUSED""}"
+test_08_observability.sql,override.recorded_with_actor_and_route_unchanged,True,2,from=needs_human to=standard
+test_08_observability.sql,override.refused_attempt_not_logged,True,1,0 OVERRIDE events for the refused fraud dispute
+test_08_observability.sql,serving.auditor_reads_dashboards,True,4,lane mix rows
+test_08_observability.sql,serving.dashboards_have_no_text_or_pii_columns,True,37,

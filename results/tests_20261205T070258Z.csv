@@ -1,0 +1,29 @@
+file,test,passed,rows_checked,detail
+test_00_foundations.sql,bootstrap.eight_managed_schemas,True,8,"AUDIT:DSP_DEV_ADMIN_ROLE,CONFIG:DSP_DEV_ADMIN_ROLE,DECISION:DSP_DEV_ADMIN_ROLE,ENRICH:DSP_DEV_ADMIN_ROLE,PARSED:DSP_DEV_ADMIN_ROLE,RAW:DSP_DEV_ADMIN_ROLE,ROUTING:DSP_DEV_ADMIN_ROLE,SERVING:DSP_DEV_ADMIN_ROLE"
+test_00_foundations.sql,rbac.admin_owns_all_schemas,True,8,
+test_00_foundations.sql,rbac.four_roles,True,4,"DSP_DEV_ADMIN_ROLE,DSP_DEV_ANALYST_ROLE,DSP_DEV_AUDITOR_ROLE,DSP_DEV_PIPELINE_ROLE"
+test_00_foundations.sql,rbac.analyst_not_inherited_by_any_role,True,1,0 role grantees
+test_00_foundations.sql,rbac.pipeline_and_auditor_under_admin,True,2,1 role grantee(s)
+test_00_foundations.sql,rbac.pipeline_raw_append_only,True,2,"RAW_DISPUTES_INTAKE:INSERT,RAW_DISPUTES_INTAKE:SELECT"
+test_00_foundations.sql,masking.v2_unmask_on_primary_role_only,True,1,CURRENT_ROLE() for unmask branches
+test_00_foundations.sql,governance.pii_tag_allowed_values,True,1,"[""contact"",""financial"",""narrative""]"
+test_00_foundations.sql,governance.raw_pii_columns_tagged,True,8,"ACCOUNT_NUMBER=financial,CARD_LAST4=financial,CUSTOMER_ADDRESS=contact,CUSTOMER_EMAIL=contact,CUSTOMER_NAME=contact,CUSTOMER_PHONE=contact,DOCUMENT_PATH=narrative,NARRATIVE=narrative"
+test_00_foundations.sql,governance.card_column_is_last4_only,True,73,card columns: CARD_LAST4
+test_00_foundations.sql,isolation.pipeline_only_dispute_objects,True,18,17 dispute grants
+test_00_foundations.sql,isolation.analyst_only_dispute_objects,True,3,2 dispute grants
+test_00_foundations.sql,governance.no_leftover_insurance_wording,True,89,
+test_00_foundations.sql,governance.all_tables_commented,True,7,
+test_00_foundations.sql,governance.all_columns_commented,True,47,
+test_00_foundations.sql,governance.all_tables_classified,True,4,all tagged
+test_02_masking.sql,rbac.analyst_auditor_no_raw_privileges,True,1,0 RAW grants to ANALYST/AUDITOR
+test_02_masking.sql,masking.analyst_clear_all,True,1,Jane Testcase | 4242 | I was charged twice for one coffee.
+test_02_masking.sql,masking.pipeline_narrative_clear_contact_financial_masked,True,1,***MASKED*** | ***MASKED*** | I was charged twice for one coffee.
+test_02_masking.sql,masking.auditor_hashes_only,True,1,HASH:6e477dbe3517b8d3 | HASH:0315b4020af3ecca | HASH:69cb881449b38dd7
+test_02_masking.sql,masking.admin_hashes_only,True,1,HASH:6e477dbe3517b8d3 | HASH:0315b4020af3ecca | HASH:69cb881449b38dd7
+test_02_masking.sql,masking.accountadmin_hashes_only,True,1,HASH:6e477dbe3517b8d3 | HASH:0315b4020af3ecca | HASH:69cb881449b38dd7
+test_02_masking.sql,masking.secondary_all.analyst_clear_no_lockout,True,1,Jane Testcase | 4242
+test_02_masking.sql,masking.secondary_all.pipeline_contact_financial_not_clear,True,1,HASH:156711fc5fd6e038 | HASH:0315b4020af3ecca | I was charged twice for one coffee.
+test_02_masking.sql,masking.secondary_all.auditor_no_leak,True,1,HASH:156711fc5fd6e038 | HASH:0315b4020af3ecca | HASH:69cb881449b38dd7
+test_02_masking.sql,masking.secondary_all.admin_no_leak,True,1,HASH:156711fc5fd6e038 | HASH:0315b4020af3ecca | HASH:69cb881449b38dd7
+test_02_masking.sql,rbac.test_grants_cleaned_up,True,1,0 leftover RAW grants
+test_02_masking.sql,rbac.sentinel_removed,True,1,0 sentinel rows left
