@@ -66,6 +66,10 @@ Audit trail, dashboards, cost monitoring, drift checks and AI_AGG merchant summa
 > **Preview notice:** Snowflake Decision is currently in public preview. Features and behaviour may change.
 
 
+## Architecture
+
+![Snowflake Dispute Routing Architecture](architecture.png)
+
 ## Lanes and rule order
 
 | # | Condition (first match wins) | Lane |
