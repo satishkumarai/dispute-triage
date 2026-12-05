@@ -20,10 +20,6 @@ If you find this Snowflake Decision implementation useful, please consider suppo
 
 Learn. Build. Document. Share.
 
-## ⭐ Star This Repository
-
-If you find this project useful, please ⭐ [Star dispute-triage on GitHub](https://github.com/satishkumarai/dispute-triage).
-
 ## Project Status
 
 **Current: Phase 6 of 7 — Observability**
