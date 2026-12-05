@@ -6,6 +6,9 @@ dispute reason, complexity on an ordered 1-5 rubric, first-party fraud indicator
 signals, the attached document's type, and a suggested handling lane. SQL then routes the dispute, failing closed to human review,
 and computes response deadlines deterministically.
 
+![Uploading Snowflake AI Card-Dispute Triage Pipeline.png…]()
+
+
 > **Decision only routes.** It never decides liability, grants or denies provisional credit, files a
 > chargeback or closes a case. Fraud signals go to human fraud operations only.
 
