@@ -30,6 +30,49 @@ If you find this Snowflake Decision implementation useful, please consider suppo
 
 Learn. Build. Document. Share.
 
+## Project Status
+
+**Current: Phase 6 of 7 — Observability**
+
+Audit trail, dashboards, cost monitoring, drift checks and AI_AGG merchant summaries are live.
+
+| Metric | Result |
+|---|---:|
+| Total spend | 0.356 credits |
+| AI calls | 1,498 |
+| Tests | 141 |
+
+**Routing proposal:** `PROPOSED` — not applied. See [`proposal_r1.1.0_review.md`](docs/review/proposal_r1.1.0_review.md).
+
+### Development milestones
+
+**Phase 5 — Threshold calibration**
+- Holdout-validated threshold proposal (not applied).
+- Potential automation increase: **1.2% → 26.4%**.
+- Fast-track precision: **1.00**.
+- 122 tests.
+
+**Phase 4 — Fail-closed routing**
+- Deterministic response deadlines implemented.
+- Only **7 of 600 disputes** automated under initial thresholds; calibration deferred to Phase 5.
+- Injection guard: **25/25**.
+- 112 tests.
+
+**Phase 3 — Synthetic data processing**
+- All **600 synthetic disputes across 72 PDFs** processed in DEV.
+- Rubric v1.1.0 (v1.0.0 retained as historical version).
+- Zero processing errors.
+- Total processing cost: **0.289 credits**, 1,486 AI calls, including rubric correction and re-run.
+- Re-running completed work makes **zero additional AI calls**.
+- 88 tests.
+
+**Evidence:** [`docs/evidence_log.md`](docs/evidence_log.md), entries D12–D28.
+
+**Architecture:** [`docs/domain_design.md`](docs/domain_design.md).
+
+> **Preview notice:** Snowflake Decision is currently in public preview. Features and behaviour may change.
+
+
 ## Lanes and rule order
 
 | # | Condition (first match wins) | Lane |
