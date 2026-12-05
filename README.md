@@ -102,14 +102,6 @@ scripts/run_tests.sh <conn>                   # 141 checks
 python3 scripts/render_figures.py             # 9 article figures from live queries; no AI calls
 ```
 
-## Articles and publishing
-
-- `docs/article/series_part1.md`: architecture, evaluation, what broke
-- `docs/article/series_part2.md`: calibration, thresholds, regression gate, operational safety
-- `PUBLISHING_GUIDE.md`: deployment, reproducibility, figure placement, limitations, compliance caveats
-
-All results come from **synthetic** data (seed 42) and are not production performance. Each number traces to `docs/evidence_log.md`.
-
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
